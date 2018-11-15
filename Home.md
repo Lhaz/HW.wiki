@@ -1,3 +1,63 @@
+Power TECHNIQUE
+
+`{
+    "effectTrigger": {
+      "primary": "useFromLocation",
+      "useFromLocationTriggerEffect": "$power: Technique",
+      "useFromLocationTriggerLocation": "board"
+    },
+    "action": {
+      "primary": "verify target",
+      "comparisonOperators": "==",
+      "value": "1"
+    },
+    "target": {
+      "primary": "card",
+      "cardProperty": "eligibleToAttack",
+      "criteria": {
+        "passing": "this card"
+      }
+    },
+    "effectName": "power"
+  },
+  {
+    "action": {
+      "primary": "use power"
+    },
+    "target": {},
+    "effectComplete": {
+      "primary": "trigger next effect"
+    }
+  },
+  {
+    "action": {
+      "primary": "modify stats",
+      "operation": "-",
+      "magnitude": "1"
+    },
+    "target": {
+      "primary": "card",
+      "cardProperty": "attacksLeft",
+      "criteria": {
+        "passing": "this card"
+      }
+    },
+    "effectComplete": {
+      "primary": "trigger next effect"
+    }
+  },
+  {
+    "action": {
+      "primary": "conjure"
+    },
+    "target": {
+      "primary": "card",
+      "criteria": {
+        "class": "Gemini"
+      }
+    }
+  }`
+
 Hide when attacked
 
 `  {
