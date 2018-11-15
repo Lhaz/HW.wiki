@@ -539,3 +539,26 @@ Modify stats if card on the board
     },
     "effectName": ""
   }`
+
+Send an opponent knight from board to hand
+
+`  {
+    "action": {
+      "primary": "send to hand"
+    },
+    "target": {
+      "primary": "card",
+      "selector": {
+        "primary": "system"
+      },
+      "count": "1",
+      "criteria": {
+        "from": "hand",
+        "player": "opponent"
+      }
+    },
+    "effectComplete": {
+      "primary": "trigger next effect"
+    },
+    "effectName": "invoke"
+  }`
