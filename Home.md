@@ -562,3 +562,55 @@ Send an opponent knight from board to hand
     },
     "effectName": "invoke"
   }`
+
+Destroy a knight on board, in hand and in deck
+
+`  {
+    "action": {
+      "primary": "destroy card"
+    },
+    "target": {
+      "primary": "card",
+      "count": "1",
+      "criteria": {
+        "from": "board",
+        "player": "opponent",
+        "type": "unit"
+      }
+    },
+    "effectComplete": {
+      "primary": "trigger next effect"
+    },
+    "effectName": "invoke"
+  },
+  {
+    "action": {
+      "primary": "destroy card"
+    },
+    "target": {
+      "primary": "card",
+      "count": "1",
+      "criteria": {
+        "from": "deck",
+        "player": "opponent",
+        "type": "unit"
+      }
+    },
+    "effectComplete": {
+      "primary": "trigger next effect"
+    }
+  },
+  {
+    "action": {
+      "primary": "destroy card"
+    },
+    "target": {
+      "primary": "card",
+      "count": "1",
+      "criteria": {
+        "from": "hand",
+        "player": "opponent",
+        "type": "unit"
+      }
+    }
+  }`
