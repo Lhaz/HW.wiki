@@ -614,3 +614,44 @@ Destroy a knight on board, in hand and in deck
       }
     }
   }`
+
+Send all opponent cards in hand and lower cost
+
+`  {
+    "action": {
+      "primary": "send to hand",
+      "player": "opponent"
+    },
+    "target": {
+      "primary": "card",
+      "criteria": {
+        "from": "board",
+        "player": "opponent",
+        "type": "unit"
+      }
+    },
+    "effectComplete": {
+      "primary": "trigger next effect"
+    },
+    "effectName": "invoke"
+  },
+  {
+    "action": {
+      "primary": "modify stats",
+      "operation": "-",
+      "magnitude": "2",
+      "undo": {
+        "primary": "target event",
+        "event": "leavesBoard"
+      }
+    },
+    "target": {
+      "primary": "card",
+      "cardProperty": "cost",
+      "criteria": {
+        "from": "hand",
+        "player": "opponent"
+      }
+    },
+    "effectName": ""
+  }`
