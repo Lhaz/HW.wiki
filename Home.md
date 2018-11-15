@@ -437,3 +437,32 @@ Passive : ATK+1 for each type of opponent card on board
     },
     "depth": null
   }`
+
+Steal cosmo from opponent
+
+`  {
+    "action": {
+      "primary": "give mana",
+      "magnitude": "2"
+    },
+    "target": {
+      "primary": "owner",
+      "playerProperty": "mana"
+    },
+    "effectComplete": {
+      "primary": "trigger next effect"
+    },
+    "effectName": "invoke"
+  },
+  {
+    "action": {
+      "primary": "modify stats",
+      "operation": "-",
+      "magnitude": "2"
+    },
+    "target": {
+      "primary": "opponent",
+      "playerProperty": "mana"
+    },
+    "effectName": ""
+  }`
