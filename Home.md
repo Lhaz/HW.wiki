@@ -378,3 +378,62 @@ Passive : when attacked 25% chance to root
     "effectName": ""
   }`
 
+Passive : ATK+1 for each type of opponent card on board
+
+`  {
+    "action": {},
+    "target": {},
+    "effectComplete": {
+      "primary": "trigger next effect"
+    },
+    "depth": null,
+    "effectName": "offensive"
+  },
+  {
+    "action": {},
+    "target": {},
+    "effectComplete": {
+      "primary": "trigger next effect"
+    },
+    "depth": null,
+    "effectName": "defensive"
+  },
+  {
+    "action": {
+      "primary": "assign variable"
+    },
+    "target": {
+      "primary": "card",
+      "cardProperty": "count",
+      "criteria": {
+        "from": "board",
+        "player": "opponent",
+        "type": "Unit"
+      }
+    },
+    "effectComplete": {
+      "primary": "trigger next effect"
+    },
+    "depth": null,
+    "effectName": "enemyBoard"
+  },
+  {
+    "action": {
+      "primary": "modify stats",
+      "operation": "+",
+      "magnitude": "$enemyBoard",
+      "undo": {
+        "primary": "event",
+        "event": "combatEnd"
+      }
+    },
+    "target": {
+      "primary": "card",
+      "cardProperty": "atk",
+      "criteria": {
+        "passing": "this card",
+        "from": "board"
+      }
+    },
+    "depth": null
+  }`
