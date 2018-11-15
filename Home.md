@@ -1,0 +1,380 @@
+Hide when attacked
+
+`  {
+    "action": {
+      "primary": "modify stats",
+      "operation": "=",
+      "magnitude": "1",
+      "undo": {
+        "primary": "event",
+        "event": "leavesBoard"
+      }
+    },
+    "target": {
+      "primary": "card",
+      "cardProperty": "hidden",
+      "criteria": {
+        "passing": "this card",
+        "from": "board"
+      },
+      "exclude": {
+        "stat": "stat-crippled=1"
+      }
+    },
+    "depth": null,
+    "effectName": "defensive"
+  }`
+
+Defensive, if 3 cosmo left, burn it, skip the attack and then cosmo +1
+
+`  {
+    "action": {
+      "primary": "verify target",
+      "comparisonOperators": ">=",
+      "value": "3"
+    },
+    "target": {
+      "primary": "owner",
+      "playerProperty": "mana"
+    },
+    "depth": null,
+    "effectName": "defensive"
+  },
+  {
+    "action": {
+      "primary": "modify stats",
+      "operation": "-",
+      "magnitude": "3"
+    },
+    "target": {
+      "primary": "owner",
+      "playerProperty": "mana"
+    },
+    "effectComplete": {
+      "primary": "trigger next effect"
+    },
+    "depth": null
+  },
+  {
+    "action": {
+      "primary": "modify stats",
+      "operation": "=",
+      "magnitude": "1",
+      "undo": {
+        "primary": "event",
+        "event": "combatEnd"
+      }
+    },
+    "target": {
+      "primary": "card",
+      "cardProperty": "hidden",
+      "criteria": {
+        "passing": "this card",
+        "from": "board"
+      }
+    },
+    "effectComplete": {
+      "primary": "trigger next effect"
+    },
+    "depth": null
+  },
+  {
+    "action": {
+      "primary": "future turn",
+      "turnCount": "1",
+      "undo": {
+        "primary": "permanent"
+      }
+    },
+    "target": {},
+    "depth": null,
+    "effectName": ""
+  },
+  {
+    "action": {
+      "primary": "modify stats",
+      "operation": "+",
+      "magnitude": "1"
+    },
+    "target": {
+      "primary": "owner",
+      "playerProperty": "mana"
+    },
+    "effectComplete": {
+      "primary": "trigger next effect"
+    },
+    "depth": null
+  }`
+
+Power : destroy a card with max 3 def
+
+`  {
+    "action": {
+      "primary": "use power"
+    },
+    "target": {},
+    "effectComplete": {
+      "primary": "trigger next effect"
+    },
+    "depth": null,
+    "effectName": "power"
+  },
+  {
+    "action": {
+      "primary": "destroy card"
+    },
+    "target": {
+      "primary": "card",
+      "selector": {
+        "primary": "owner",
+        "modalSelect": "Cards with >= 3 health."
+      },
+      "count": "1",
+      "criteria": {
+        "from": "board",
+        "player": "opponent",
+        "type": "Unit",
+        "stat": "stat-health<=3"
+      }
+    },
+    "effectComplete": {
+      "primary": "trigger next effect"
+    },
+    "depth": null
+  },
+  {
+    "action": {
+      "primary": "modify stats",
+      "operation": "+",
+      "magnitude": "1",
+      "undo": {
+        "primary": "target event",
+        "event": "leavesBoard"
+      }
+    },
+    "target": {
+      "primary": "card",
+      "cardProperty": "eaten",
+      "criteria": {
+        "from": [
+          "afterlife",
+          "board",
+          "deck",
+          "hand",
+          "playPreview",
+          "stasis",
+          "twist",
+          "weapon"
+        ],
+        "player": "owner",
+        "name": "Golden Bakasura",
+        "type": "Unit"
+      }
+    },
+    "effectComplete": {
+      "primary": "trigger next effect"
+    },
+    "depth": null
+  },
+  {
+    "action": {
+      "primary": "heal",
+      "magnitude": "3"
+    },
+    "target": {
+      "primary": "card",
+      "criteria": {
+        "passing": "this card"
+      }
+    },
+    "depth": null,
+    "effectName": ""
+  }`
+
+Passive : defense sur cartes adjacentes
+
+`  {
+    "action": {
+      "primary": "trigger on event",
+      "event": {
+        "primary": "invoked"
+      },
+      "undo": {
+        "primary": "event",
+        "event": "leavesBoard"
+      }
+    },
+    "target": {
+      "primary": "owner"
+    },
+    "effectComplete": {
+      "primary": "trigger next effect"
+    },
+    "depth": null,
+    "effectName": "invoke"
+  },
+  {
+    "action": {},
+    "target": {},
+    "effectComplete": {
+      "primary": "trigger next effect"
+    },
+    "depth": null,
+    "effectName": "repeatEnd"
+  },
+  {
+    "action": {},
+    "target": {},
+    "effectComplete": {
+      "primary": "trigger next effect"
+    },
+    "depth": null,
+    "effectName": "repeat"
+  },
+  {
+    "action": {
+      "primary": "trigger event",
+      "event": {
+        "primary": "reset"
+      }
+    },
+    "target": {
+      "primary": "card",
+      "criteria": {
+        "passing": "this card"
+      }
+    },
+    "effectComplete": {
+      "primary": "trigger next effect"
+    },
+    "depth": null,
+    "effectName": ""
+  },
+  {
+    "action": {
+      "primary": "assign variable"
+    },
+    "target": {
+      "primary": "card",
+      "cardProperty": "posX",
+      "criteria": {
+        "passing": "this card"
+      }
+    },
+    "effectComplete": {
+      "primary": "trigger next effect"
+    },
+    "effectName": "thisPosX"
+  },
+  {
+    "action": {
+      "primary": "modify stats",
+      "operation": "=",
+      "magnitude": "1",
+      "undo": {
+        "primary": "event",
+        "event": "reset"
+      }
+    },
+    "target": {
+      "primary": "card",
+      "cardProperty": "shadow zone",
+      "count": "1",
+      "criteria": {
+        "from": "board",
+        "player": "owner",
+        "stackPosition": "$thisPosX+1"
+      }
+    },
+    "effectComplete": {
+      "primary": "trigger next effect"
+    },
+    "depth": null,
+    "effectName": "toRight"
+  },
+  {
+    "action": {
+      "primary": "modify stats",
+      "operation": "=",
+      "magnitude": "1",
+      "undo": {
+        "primary": "event",
+        "event": "reset"
+      }
+    },
+    "target": {
+      "primary": "card",
+      "cardProperty": "shadow zone",
+      "count": "1",
+      "criteria": {
+        "from": "board",
+        "player": "owner",
+        "stackPosition": "$thisPosX-1"
+      }
+    },
+    "depth": null,
+    "effectName": "toLeft"
+  }`
+
+Invoke : if the card stays 5 turns, destroy 2 opponent cards
+
+`  {
+    "action": {
+      "primary": "future turn",
+      "turnCount": "5",
+      "undo": {
+        "primary": "event",
+        "event": "leavesBoard"
+      }
+    },
+    "target": {},
+    "depth": null,
+    "effectName": "invoke"
+  },
+  {
+    "action": {
+      "primary": "destroy card"
+    },
+    "target": {
+      "primary": "card",
+      "selector": {
+        "primary": "owner"
+      },
+      "count": "2",
+      "criteria": {
+        "from": "board",
+        "player": "opponent",
+        "type": "Unit"
+      }
+    },
+    "depth": null,
+    "effectName": ""
+  }`
+
+Passive : when attacked 25% chance to root
+
+`  {
+    "action": {
+      "primary": "chance",
+      "odds": ".25"
+    },
+    "target": {},
+    "depth": null,
+    "effectName": "defensive"
+  },
+  {
+    "action": {
+      "primary": "root"
+    },
+    "target": {
+      "primary": "card",
+      "criteria": {
+        "passing": "$attacker",
+        "from": "board",
+        "type": "Unit"
+      }
+    },
+    "depth": null,
+    "effectName": ""
+  }`
+
