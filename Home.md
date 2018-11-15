@@ -466,3 +466,76 @@ Steal cosmo from opponent
     },
     "effectName": ""
   }`
+
+Random damages
+
+`  {
+    "action": {
+      "primary": "assign variable",
+      "variableName": "$random"
+    },
+    "target": {
+      "primary": "value",
+      "value": "1,3",
+      "random": "random number"
+    },
+    "effectComplete": {
+      "primary": "trigger next effect"
+    },
+    "effectName": "invoke"
+  },
+  {
+    "action": {
+      "primary": "deal damage",
+      "magnitude": "$random"
+    },
+    "target": {
+      "primary": "card",
+      "selector": {
+        "primary": "system"
+      },
+      "count": "1",
+      "criteria": {
+        "from": "board",
+        "player": "opponent",
+        "type": "unit"
+      }
+    },
+    "effectName": ""
+  }`
+
+Modify stats if card on the board
+
+`  {
+    "action": {
+      "primary": "verify target"
+    },
+    "target": {
+      "primary": "card",
+      "criteria": {
+        "from": "board",
+        "player": "owner",
+        "name": "Subaki"
+      }
+    },
+    "effectName": "invoke"
+  },
+  {
+    "action": {
+      "primary": "modify stats",
+      "operation": "+",
+      "magnitude": "2",
+      "undo": {
+        "primary": "event",
+        "event": "leavesBoard"
+      }
+    },
+    "target": {
+      "primary": "card",
+      "cardProperty": "health",
+      "criteria": {
+        "passing": "this card"
+      }
+    },
+    "effectName": ""
+  }`
