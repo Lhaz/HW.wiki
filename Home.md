@@ -1,7 +1,6 @@
 Power TECHNIQUE
 
-`[
-  {
+`{
     "effectTrigger": {
       "primary": "useFromLocation",
       "useFromLocationTriggerEffect": "$power: Technique",
@@ -58,8 +57,7 @@ Power TECHNIQUE
         "name": "Mellow Poison"
       }
     }
-  }
-]`
+  }`
 
 Power TECHNIQUES
 
