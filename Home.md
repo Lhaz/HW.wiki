@@ -66,7 +66,7 @@ Power TECHNIQUES
 `{
     "effectTrigger": {
       "primary": "useFromLocation",
-      "useFromLocationTriggerEffect": "$power: Technique",
+      "useFromLocationTriggerEffect": "$power: Techniques",
       "useFromLocationTriggerLocation": "board"
     },
     "action": {
