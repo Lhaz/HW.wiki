@@ -119,6 +119,60 @@ Power TECHNIQUES
     }
   }`
 
+Cible et attaque
+
+`[
+  {
+    "action": {
+      "primary": "target custom"
+    },
+    "target": {
+      "primary": "card",
+      "criteria": {
+        "from": "board",
+        "player": "opponent",
+        "class": "Bronze",
+        "type": "unit"
+      },
+      "exclude": {
+        "name": "Cygnus Hyoga"
+      }
+    },
+    "effectComplete": {
+      "primary": "trigger next effect"
+    }
+  },
+  {
+    "action": {
+      "primary": "deal damage",
+      "magnitude": "10"
+    },
+    "target": {
+      "primary": "card",
+      "criteria": {
+        "passing": "$target"
+      }
+    },
+    "effectComplete": {
+      "primary": "trigger next effect"
+    }
+  },
+  {
+    "action": {
+      "primary": "modify stats",
+      "operation": "=",
+      "magnitude": "1"
+    },
+    "target": {
+      "primary": "card",
+      "cardProperty": "poison10",
+      "criteria": {
+        "passing": "$target"
+      }
+    }
+  }
+]`
+
 Hide when attacked
 
 `  {
