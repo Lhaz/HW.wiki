@@ -119,7 +119,7 @@ Power TECHNIQUES
     }
   }`
 
-Cible et attaque
+Cible, inflige des dégâts + effet
 
 `[
   {
