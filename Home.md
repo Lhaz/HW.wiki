@@ -130,12 +130,7 @@ Cible et attaque
       "primary": "card",
       "criteria": {
         "from": "board",
-        "player": "opponent",
-        "class": "Bronze",
-        "type": "unit"
-      },
-      "exclude": {
-        "name": "Cygnus Hyoga"
+        "player": "opponent"
       }
     },
     "effectComplete": {
@@ -145,7 +140,7 @@ Cible et attaque
   {
     "action": {
       "primary": "deal damage",
-      "magnitude": "10"
+      "magnitude": "20"
     },
     "target": {
       "primary": "card",
@@ -165,7 +160,7 @@ Cible et attaque
     },
     "target": {
       "primary": "card",
-      "cardProperty": "poison10",
+      "cardProperty": "knocked-back",
       "criteria": {
         "passing": "$target"
       }
