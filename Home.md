@@ -639,10 +639,13 @@ Steal cosmo from opponent
 
 Random damages
 
-`  {
+`[
+  {
+    "effectTrigger": {
+      "primary": "invoke"
+    },
     "action": {
-      "primary": "assign variable",
-      "variableName": "$random"
+      "primary": "assign variable"
     },
     "target": {
       "primary": "value",
@@ -652,27 +655,24 @@ Random damages
     "effectComplete": {
       "primary": "trigger next effect"
     },
-    "effectName": "invoke"
+    "effectName": "Random"
   },
   {
     "action": {
       "primary": "deal damage",
-      "magnitude": "$random"
+      "magnitude": "20"
     },
     "target": {
       "primary": "card",
-      "selector": {
-        "primary": "system"
-      },
-      "count": "1",
+      "count": "$Random",
       "criteria": {
         "from": "board",
         "player": "opponent",
         "type": "unit"
       }
-    },
-    "effectName": ""
-  }`
+    }
+  }
+]`
 
 Modify stats if card on the board
 
