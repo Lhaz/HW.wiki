@@ -56,7 +56,23 @@ Power TECHNIQUE
       "criteria": {
         "name": "Mellow Poison"
       }
-    }
+    },
+    "effectComplete": {
+      "primary": "trigger next effect"
+    },
+    "effectName": "card"
+  },
+  {
+    "action": {
+      "primary": "play card"
+    },
+    "target": {
+      "primary": "card",
+      "criteria": {
+        "passing": "$card"
+      }
+    },
+    "effectName": ""
   }`
 
 Power TECHNIQUES
